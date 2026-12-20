@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A student academic portfolio for Linear Algebra, Chapter 1.">
+<title>Linear Notes | 26EMAB201</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{
+ --rose:#9b8acb;--lavender:#51456f;--pink:#e8e2f4;--mauve:#a99bc5;
+ --champagne:#f5f4f8;--charcoal:#34323d;--gold:#aaa3b5;--white:#ffffff;
+ --muted:#777482;--line:#e4e0eb;--shadow:0 14px 40px rgba(69,57,94,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--champagne);color:var(--charcoal);font-family:'DM Sans',sans-serif;line-height:1.7}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,246,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1160px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:'Playfair Display',serif;color:var(--burgundy);font-size:1.35rem;font-weight:700;white-space:nowrap}
+.brand small{display:block;font: .62rem 'DM Mono',monospace;letter-spacing:2px;color:var(--mauve)}
+.links{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+.links a{text-decoration:none;font-size:.82rem;color:var(--muted);font-weight:600}
+.links a:hover{color:var(--burgundy)}
+.menu{display:none;border:1px solid var(--line);background:var(--white);padding:8px 12px;border-radius:8px;color:var(--burgundy)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#51456f 0%,#766b98 55%,#aaa0c4 100%);color:var(--white);padding:112px 24px 105px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(243,220,225,.22);border-radius:50%;width:440px;height:440px;right:-100px;top:-180px}
+.hero:after{width:300px;height:300px;right:20px;top:-110px}
+.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+.eyebrow{font: .72rem 'DM Mono',monospace;letter-spacing:2.5px;text-transform:uppercase;color:var(--pink)}
+.hero h1{font:clamp(2.7rem,7vw,5.7rem)/1.04 'Playfair Display',serif;max-width:850px;margin:20px 0}
+.hero h1 em{color:#e8e2f4;font-weight:500}
+.hero p{max-width:630px;color:#efedf5;font-size:1.05rem}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.pill{border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:8px 14px;font: .72rem 'DM Mono',monospace;letter-spacing:1px}
+.button{display:inline-block;margin-top:26px;padding:12px 19px;border-radius:5px;background:#eeeaf6;color:var(--burgundy);font-weight:700;text-decoration:none;transition:.25s}
+.button:hover{background:var(--white);transform:translateY(-3px)}
+.hero-doodle{position:absolute;right:9%;bottom:14%;font:clamp(2rem,6vw,5rem) 'Playfair Display',serif;color:rgba(255,255,255,.16);transform:rotate(-9deg);text-align:center;line-height:1.4}
+section{padding:78px 24px}
+.wrap{max-width:1100px;margin:auto}
+.kicker{font: .7rem 'DM Mono',monospace;letter-spacing:2.5px;color:var(--blue);text-transform:uppercase}
+h2{font:clamp(2rem,4vw,3.3rem)/1.15 'Playfair Display',serif;color:var(--lavender);margin:12px 0 18px}
+.lead{max-width:760px;color:var(--muted);font-size:1.03rem}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.note{background:var(--white);padding:28px;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:8px;transform:rotate(1deg)}
+.note .scribble{font:1.45rem 'Playfair Display',serif;color:var(--lavender);text-align:center;padding:18px;background:#f0edf6;border-radius:5px;margin-bottom:15px}
+.note p{color:var(--muted);font-size:.9rem;margin-bottom:0}
+.section-soft{background:#eeecf3}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:24px;box-shadow:0 8px 25px rgba(83,43,58,.045);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.num{font: .7rem 'DM Mono',monospace;color:var(--blue);letter-spacing:1px}
+.card h3{font:1.45rem 'Playfair Display',serif;color:var(--lavender);margin:9px 0}
+.card p{font-size:.91rem;color:var(--muted);margin:0}
+.formula{margin-top:17px;padding:12px;background:#f0edf6;color:var(--burgundy);border-left:3px solid var(--gold);font:1rem 'DM Mono',monospace;text-align:center;border-radius:3px}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--burgundy);font-weight:700;font-size:.86rem}
+details p{padding-top:8px}
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:30px}
+.app{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;background:linear-gradient(145deg,#51456f,#756b91);color:white;border-radius:12px;overflow:hidden}
+.app img{width:110px;height:145px;object-fit:cover;filter:saturate(.55)}
+.app div{padding:15px 18px 15px 0}
+.app h3{font:1.35rem 'Playfair Display',serif;margin:0 0 5px;color:#eee9f7}
+.app p{font-size:.85rem;color:#e8e5ef;margin:0}
+.formula-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.formula-card{cursor:pointer;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:23px 15px;transition:.2s}
+.formula-card:hover,.formula-card:focus{outline:2px solid var(--rose);transform:translateY(-3px)}
+.formula-card strong{display:block;color:var(--burgundy);font:1.4rem 'DM Mono',monospace;margin:9px 0}
+.formula-card span{font-size:.82rem;color:var(--muted)}
+.timeline{max-width:780px;margin:34px auto 0;border-left:2px solid var(--mauve);padding-left:28px}
+.step{position:relative;margin:0 0 28px}
+.step:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--rose);border:3px solid var(--champagne);left:-37px;top:7px;box-shadow:0 0 0 1px var(--mauve)}
+.step h3{font:1.3rem 'Playfair Display',serif;color:var(--burgundy);margin:0 0 4px}
+.step p{margin:0;color:var(--muted)}
+.quiz{max-width:760px;margin:30px auto 0;background:var(--white);border:1px solid var(--line);padding:28px;border-radius:10px;box-shadow:var(--shadow)}
+.quiz h3{font:1.45rem 'Playfair Display',serif;color:var(--burgundy);margin:0 0 18px}
+.choice{display:block;width:100%;text-align:left;background:#f4f2f8;border:1px solid var(--line);padding:12px 15px;margin:9px 0;border-radius:5px;cursor:pointer;font:inherit;color:var(--charcoal)}
+.choice:hover{border-color:var(--rose);background:var(--pink)}
+#feedback{font-weight:700;min-height:28px;margin:15px 0 0}
+.reflection{background:var(--burgundy);color:white;text-align:center}
+.reflection h2{color:var(--white)}
+.reflection .kicker{color:#e7bdc6}
+.reflection .lead{margin:auto;color:#e8e5ef}
+.quote{font:italic clamp(1.5rem,3vw,2.3rem)/1.4 'Playfair Display',serif;color:#e9e3f5;max-width:800px;margin:32px auto 0}
+footer{padding:30px 24px;text-align:center;background:#403852;color:#e6e2ed;font-size:.8rem}
+footer strong{font:1.3rem 'Playfair Display',serif;display:block;color:white;margin-bottom:5px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);width:0;z-index:50}
+
+/* Lavender editorial redesign */
+.hero-inner{max-width:1120px}.hero h1{max-width:760px;letter-spacing:-1.5px}
+.hero:before{width:560px;height:560px;border-color:rgba(255,255,255,.18);right:-130px;top:-230px}
+.hero:after{width:390px;height:390px;right:0;top:-145px;border-color:rgba(255,255,255,.22)}
+.hero-doodle{right:8%;bottom:12%;opacity:.95;animation:floatSketch 7s ease-in-out infinite}
+.card{position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #d9d1e8;border-radius:50%;right:-42px;top:-42px}
+.grid .card:nth-child(2),.grid .card:nth-child(5){background:#f1eff7}
+.formula-card{box-shadow:0 7px 20px rgba(69,57,94,.05)}
+.app{background:linear-gradient(135deg,#51456f,#82799d)}.app img{filter:grayscale(.25) saturate(.55)}
+.diagram-panel{margin-top:28px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.diagram-panel h3{font:1.4rem 'Playfair Display',serif;color:var(--burgundy);margin:0 0 8px}
+.diagram-panel p{color:var(--muted);font-size:.9rem}
+.diagram-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.diagram-row svg{width:100%;height:auto;max-height:220px;background:#f5f3f9;border-radius:9px}
+.matrix-demo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.matrix-demo label{font-size:.85rem;color:var(--muted)}.matrix-demo input{accent-color:#8173a8}
+.matrix-result{font:1rem 'DM Mono',monospace;color:var(--burgundy);background:#f0edf6;padding:10px 14px;border-radius:6px}
+.choice:focus-visible,.formula-card:focus-visible,.button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@keyframes floatSketch{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(-2deg)}}
+@keyframes softPulse{0%,100%{opacity:.6}50%{opacity:1}}
+.hero .pill{animation:softPulse 5s ease-in-out infinite}
+@media(max-width:700px){.diagram-row{grid-template-columns:1fr}.hero-doodle{right:0;bottom:0;opacity:.35}.hero-doodle svg{width:190px}}
+
+@media(max-width:800px){
+ .links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--champagne);padding:18px 24px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex;flex-direction:column;gap:13px}
+ .menu{display:block}.intro-grid{grid-template-columns:1fr}.grid,.formula-grid{grid-template-columns:repeat(2,1fr)}
+ .apps{grid-template-columns:1fr}.hero-doodle{right:4%;bottom:5%;opacity:.6}
+}
+@media(max-width:520px){
+ section{padding:58px 18px}.hero{padding:85px 20px 80px}.grid,.formula-grid{grid-template-columns:1fr}
+ .app{grid-template-columns:88px 1fr}.app img{width:88px;height:145px}.nav-inner{padding:12px 18px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="nav">
+ <div class="nav-inner">
+  <div class="brand">Linear Notes <small>26EMAB201 · CHAPTER 01</small></div>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu ☰</button>
+  <div class="links" id="navLinks">
+   <a href="#about">About</a><a href="#concepts">Concepts</a><a href="#applications">Applications</a><a href="#engineering-example">Example</a><a href="#formulas">Formulas</a><a href="#quiz">Quiz</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">A student learning journal · Linear Algebra</div>
+  <h1>Why Linear Is <em>Important</em> for Engineers?</h1>
+  <p>Discover how vectors, matrices and equations help engineers understand systems, solve practical problems and turn mathematical ideas into real-world solutions.</p>
+  <div class="hero-meta"><span class="pill">COURSE 26EMAB201</span><span class="pill">CHAPTER 01</span><span class="pill">LEARN · EXPLORE · APPLY</span></div>
+  <a class="button" href="#about">Explore the chapter ↓</a>
+ </div>
+ <div class="hero-doodle" aria-hidden="true">
+<svg viewBox="0 0 300 230" width="min(32vw,300px)" role="img" aria-label="Decorative vector and matrix illustration">
+<g fill="none" stroke="#eeeaf6" stroke-width="2"><path d="M35 180 L145 70 L250 180 M145 70 L145 205"/><path d="M35 180 L250 180" stroke-dasharray="5 7"/><rect x="170" y="20" width="95" height="55" rx="7" opacity=".8"/></g>
+<g fill="#eeeaf6" font-family="Georgia" font-size="18"><text x="185" y="43">A x = b</text><text x="185" y="63" font-size="12">matrix model</text><text x="25" y="205" font-size="15">v₁</text><text x="247" y="205" font-size="15">v₂</text></g><circle cx="145" cy="70" r="5" fill="#eeeaf6"/></svg></div>
+</header>
+
+<section id="about">
+ <div class="wrap intro-grid reveal">
+  <div><div class="kicker">01 / The big idea</div><h2>Mathematics behind the machines</h2>
+   <p class="lead">Linear algebra is the branch of mathematics that studies vectors, matrices and linear relationships. It gives engineers a clear way to represent many connected quantities and solve them systematically.</p>
+   <p class="lead">From balancing a chemical process to analysing a structure or processing a digital image, linear algebra helps turn complex systems into organised mathematical models.</p>
+  </div>
+  <div class="note"><div class="scribble">A x = b</div><strong>A simple way to describe a system</strong><p>A represents the known relationships, x represents the unknown values, and b represents the known results. Matrix notation keeps many equations together in one compact form.</p></div>
+ </div>
+</section>
+
+<section class="section-soft" id="concepts">
+ <div class="wrap reveal"><div class="kicker">02 / The building blocks</div><h2>Key concepts to know</h2><p class="lead">Explore each topic and open the note for a little more explanation.</p>
+  <div class="grid">
+   <article class="card"><div class="num">CONCEPT 01</div><h3>Vectors</h3><p>A list of values that can represent magnitude and direction, position or other quantities.</p><div class="formula">v = [v₁, v₂, v₃]</div><details><summary>Open notebook note</summary><p>Engineers use vectors to describe forces, velocity, displacement and quantities with several components.</p></details></article>
+   <article class="card"><div class="num">CONCEPT 02</div><h3>Matrices</h3><p>A rectangular arrangement of numbers used to organise information and perform calculations.</p><div class="formula">A = [aᵢⱼ]</div><details><summary>Open notebook note</summary><p>Matrices can represent systems of equations, transformations and engineering data in a compact form.</p></details></article>
+   <article class="card"><div class="num">CONCEPT 03</div><h3>Linear equations</h3><p>Equations in which variables appear only to the first power and are not multiplied together.</p><div class="formula">a x + b y = c</div><details><summary>Open notebook note</summary><p>Linear equations model relationships such as balances, circuit rules and simplified engineering systems.</p></details></article>
+   <article class="card"><div class="num">CONCEPT 04</div><h3>Determinants</h3><p>A number associated with a square matrix that reveals useful properties of the matrix.</p><div class="formula">det(A)</div><details><summary>Open notebook note</summary><p>If det(A) is non-zero, the square matrix is invertible and the corresponding square system has a unique solution.</p></details></article>
+   <article class="card"><div class="num">CONCEPT 05</div><h3>Eigenvalues</h3><p>Special values that describe how a matrix scales certain non-zero directions.</p><div class="formula">A v = λ v</div><details><summary>Open notebook note</summary><p>Eigenvalues and eigenvectors are useful in vibration analysis, stability studies and many computational methods.</p></details></article>
+   <article class="card"><div class="num">CONCEPT 06</div><h3>Linear systems</h3><p>A collection of linear equations that must be satisfied at the same time.</p><div class="formula">A x = b</div><details><summary>Open notebook note</summary><p>Engineers use systems of equations when several unknown quantities are connected by multiple constraints.</p></details></article>
+  </div>
+ </div>
+</section>
+
+<section id="applications">
+ <div class="wrap reveal"><div class="kicker">03 / From classroom to industry</div><h2>Where engineers use it</h2><p class="lead">Linear algebra connects mathematical ideas to practical work across many engineering fields.</p>
+  <div class="apps">
+   <article class="app"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=400&q=80" alt="Engineering laboratory"><div><h3>Chemical engineering</h3><p>Material and energy balances, process calculations, reaction networks and process modelling.</p></div></article>
+   <article class="app"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=400&q=80" alt="Bridge structure" onerror="this.style.display='none'"><div><h3>Civil engineering</h3><p>Structural analysis, force calculations and mathematical models of buildings and bridges.</p></div></article>
+   <article class="app"><img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=400&q=80" alt="Mechanical engineering equipment"><div><h3>Mechanical engineering</h3><p>Robotics, motion analysis, machine design and vibration calculations.</p></div></article>
+   <article class="app"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80" alt="Electronic circuit board"><div><h3>Electrical engineering</h3><p>Circuit analysis and systems involving connected currents, voltages and components.</p></div></article>
+   <article class="app"><img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=400&q=80" alt="Computer technology"><div><h3>Computer science</h3><p>Computer graphics, image processing, data science and machine learning.</p></div></article>
+   <article class="app"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80" alt="Digital network visualization"><div><h3>Other engineering fields</h3><p>Modelling, simulation, optimisation and analysis of complex interconnected systems.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section-soft" id="engineering-example">
+ <div class="wrap reveal"><div class="kicker">04 / See the model</div><h2>A simple engineering model</h2>
+  <p class="lead">A simplified material-balance example shows how two unknown flow rates can be represented together as a system of linear equations.</p>
+  <div class="diagram-panel"><div class="diagram-row"><div>
+   <h3>Process flow illustration</h3><p>Two inlet streams combine in a mixing unit. Conservation relationships help calculate unknown flow quantities. This is a conceptual illustration, not plant operating data.</p>
+   <div class="formula">x + y = 100</div><div class="formula">2x + y = 140</div><p><strong>Model result:</strong> x = 40 and y = 60.</p>
+  </div>
+  <svg viewBox="0 0 420 220" role="img" aria-label="Two input streams enter a mixing tank and one output stream">
+   <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#8173a8"/></marker></defs>
+   <g fill="none" stroke="#8173a8" stroke-width="3" marker-end="url(#arr)"><path d="M20 60 H155 L185 92"/><path d="M20 160 H155 L185 128"/><path d="M255 110 H390"/></g>
+   <rect x="185" y="65" width="70" height="90" rx="12" fill="#e8e2f4" stroke="#8173a8" stroke-width="3"/><path d="M193 115 Q220 95 247 115" fill="none" stroke="#a99bc5" stroke-width="3"/>
+   <g fill="#51456f" font-family="Arial" font-size="13"><text x="20" y="43">Stream x</text><text x="20" y="184">Stream y</text><text x="191" y="178">Mixer</text><text x="310" y="94">Output</text></g>
+  </svg></div></div>
+  <div class="diagram-panel"><h3>Try a matrix transformation</h3><p>Move the slider to change the input vector. This example matrix doubles each component.</p>
+   <div class="matrix-demo"><label for="vectorSlider">Input value: <strong id="vectorValue">2</strong></label><input id="vectorSlider" type="range" min="1" max="8" value="2"><span class="matrix-result" id="vectorResult">[2, 4] → [4, 8]</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section-soft" id="formulas">
+ <div class="wrap reveal"><div class="kicker">05 / Keep these close</div><h2>Formula gallery</h2><p class="lead
